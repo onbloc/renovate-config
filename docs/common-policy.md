@@ -6,14 +6,18 @@ The [common preset](../default.json) extends [`config:recommended`](https://docs
 | --- | --- |
 | Ordinary updates | No shared weekly schedule; up to three concurrent PRs and two new PRs per hour, per repository |
 | Ordinary Major updates | Require Dependency Dashboard approval before PR creation, except for grouped GitHub Action references |
-| Merging | Automerge is disabled; use the repository's required reviews and CI checks |
-| Rebasing | Automatically rebase only conflicting branches, including initial version-pinning updates; do not rebase solely because the base branch advances |
+| Merging | Renovate squash-merges eligible PRs after the repository's merge requirements are met; explicit manual-merge exceptions remain |
+| Rebasing | Use Renovate's automatic policy: refresh stale branches for automerging PRs or when the repository requires up-to-date branches |
 | Labels | Add `renovate` to all update PRs and `renovate-security` additionally to security-fix PRs, without replacing other configured labels |
 | Security fixes | Separate, immediate PR creation without ordinary approval, release-age, schedule, or PR-limit gates; still no automerge |
 
 These settings control update processing, not how frequently the hosted bot executes. Dashboard approval controls PR creation, not permission to merge.
 
-If branch protection requires PRs to be up to date, a non-conflicting PR may still need a manual update before merging. Request one through the PR's rebase checkbox or Dependency Dashboard.
+## Squash automerge
+
+The common preset enables Renovate-managed squash automerge and still requests configured reviewers. GitHub's **Allow auto-merge** setting is not needed. Enable **Allow squash merging** in the consumer repository; otherwise Renovate leaves the PR open rather than using another merge method.
+
+Require PR review approval and CI status checks on the target branches, enable **Require branches to be up to date before merging** (or use a merge queue), and leave Renovate out of the bypass lists. GitHub must enforce these requirements at merge time because the base branch can advance after Renovate checks it. If a repository is not ready, set `"automerge": false` in its `renovate.json` to retain manual merging.
 
 ## Preset access
 
@@ -25,7 +29,7 @@ Never commit tokens or registry credentials to preset files or consumer configur
 
 ## GitHub Actions
 
-The common group matches the `github-actions` manager's `action` dependency type. Action updates, including Major updates, do not require Dashboard approval but remain subject to ordinary PR limits and manual merging. Major and non-major groups stay separate. Runtime inputs such as `go-version`, reusable workflows, container images, and service images are not included.
+The common group matches the `github-actions` manager's `action` dependency type. Action updates, including Major updates, do not require Dashboard approval but remain subject to ordinary PR limits and the common merge policy. Major and non-major groups stay separate. Runtime inputs such as `go-version`, reusable workflows, container images, and service images are not included.
 
 The common preset keeps tag references such as `@v7` instead of forcing commit SHAs and does not impose a release-age delay on Action updates. Existing SHA-pinned references are not converted back to tags and can still receive digest updates. The [JavaScript preset's seven-day delay](javascript-policy.md) applies to npm updates, not Actions.
 

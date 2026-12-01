@@ -23,7 +23,7 @@ Keep consumer-specific version constraints, forks, exclusions, and deployment ru
 
 Unless the requested change explicitly revises these safeguards:
 
-- Preserve manual merging and separate Major/non-major Action groups. GitHub Action references bypass Dashboard approval even for Major updates; other ordinary Major updates retain approval.
+- Preserve squash automerge for ordinary eligible updates and separate Major/non-major Action groups. GitHub Action references bypass Dashboard approval even for Major updates; other ordinary Major updates retain approval.
 - Preserve security-fix exceptions to ordinary approval, release-age, schedule, grouping, and PR-limit gates without enabling automerge.
 - Do not enable ordinary indirect Go updates as a side effect of grouping packages.
 - Keep language presets additive; do not implicitly include the common preset or disable unrelated managers.
