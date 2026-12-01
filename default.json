@@ -13,11 +13,12 @@
     "**/.yarn/cache/**",
     "**/.yarn/sdks/**"
   ],
-  "automerge": false,
-  "rebaseWhen": "conflicted",
-  "pin": {
-    "rebaseWhen": "conflicted"
-  },
+  "automerge": true,
+  "automergeType": "pr",
+  "automergeStrategy": "squash",
+  "platformAutomerge": false,
+  "assignAutomerge": true,
+  "rebaseWhen": "auto",
   "dependencyDashboard": true,
   "timezone": "Asia/Seoul",
   "prConcurrentLimit": 3,

@@ -17,7 +17,7 @@ A new shared group needs evidence of a coherent dependency family and repeat use
 
 Preserve existing safeguards unless the PR explicitly proposes changing them:
 
-- Automerge stays disabled. Grouping or a non-major version number does not establish that an update is safe.
+- Keep explicit manual-merge exceptions. Automerge relies on the consumer repository's required reviews and CI checks, not on grouping or a non-major version number.
 - Ordinary Major updates outside the Action group keep Dashboard approval. Action updates, including Major updates, do not require Dashboard approval; Major and non-major Action groups remain separate.
 - Security fixes bypass ordinary schedules, release-age delays, approval, and PR limits without enabling automerge.
 - A group must not accidentally enable ordinary indirect Go updates or capture unrelated drivers, plugins, or runtime inputs.
