@@ -4,9 +4,9 @@
   "extends": ["security:gomodIndirectSecurityUpdates"],
   "packageRules": [
     {
-      "description": "Run go mod tidy after updating a Go module dependency.",
+      "description": "Run go mod tidy for updated modules and dependents linked by local replace directives.",
       "matchManagers": ["gomod"],
-      "postUpdateOptions": ["gomodTidy"]
+      "postUpdateOptions": ["gomodTidyAll"]
     },
     {
       "description": "Require approval for minimum Go and toolchain changes without forcing minimum Go upgrades.",
