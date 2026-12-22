@@ -31,4 +31,4 @@ jobs:
             --workdir /workspace \
             --entrypoint renovate-config-validator \
             ghcr.io/renovatebot/renovate:44.188.0@sha256:96ded8bde6a33719cb57b66878637dec03c4ec8c06e0d725e29883655dda6744 \
-            --no-global --strict default.json javascript.json go.json
+            --no-global --strict default.json javascript.json go.json contract.json
