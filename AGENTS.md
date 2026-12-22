@@ -15,6 +15,7 @@ Use English for repository documentation, commit messages, PR titles, and PR des
 - `default.json`: cross-language update policy and Action grouping.
 - `javascript.json`: JavaScript dependency ranges, release delay, and tooling groups.
 - `go.json`: Go module maintenance, version approvals, and GORM grouping.
+- `contract.json`: annotated Makefile version pins and stable Gno release tracking for contract repositories.
 - `.github/workflows/validate.yml`: the pinned validator and GitHub-hosted CI configuration.
 
 Keep consumer-specific version constraints, forks, exclusions, and deployment rules in the consuming repository. Add shared rules only when there is a reusable policy or dependency-family requirement.

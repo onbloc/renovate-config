@@ -11,6 +11,7 @@ Write commits, PR titles, and PR descriptions in English. Keep contributions foc
 | `default.json` | Cross-language policy: approval, PR limits, security exceptions, labels, and Action grouping |
 | `javascript.json` | npm/Yarn/pnpm declaration handling, npm release age, and JavaScript tooling groups |
 | `go.json` | Go module maintenance, Go version approvals, and reusable Go dependency families |
+| `contract.json` | Annotated Makefile version pins and the Gno release tracking shared by contract repositories |
 | Consumer `renovate.json` | Product-specific version constraints, forks, exclusions, schedules, and deployment requirements |
 
 A new shared group needs evidence of a coherent dependency family and repeat use. Match only the intended managers, packages, dependency types, and update types. Do not group unrelated runtime libraries merely to reduce PR counts.
@@ -40,7 +41,7 @@ docker run --rm \
   --workdir /workspace \
   --entrypoint renovate-config-validator \
   ghcr.io/renovatebot/renovate:44.188.0@sha256:96ded8bde6a33719cb57b66878637dec03c4ec8c06e0d725e29883655dda6744 \
-  --no-global --strict default.json javascript.json go.json
+  --no-global --strict default.json javascript.json go.json contract.json
 ```
 
 The workflow runs on PRs, pushes to `main`, and manual dispatch using a GitHub-hosted Ubuntu runner. It uses a digest-pinned image, a read-only checkout mount, read-only repository permissions, and no package registry token. Keep the command above aligned with the workflow if the validator version changes.

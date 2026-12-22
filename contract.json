@@ -1,0 +1,27 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "Track tool versions pinned in annotated Makefile variables, and follow stable Gno releases for contract repositories.",
+  "customManagers": [
+    {
+      "customType": "regex",
+      "description": "Read a <NAME>_VERSION variable in a Makefile or .mk file that has a '# renovate: datasource=<datasource> depName=<name>' comment on the line above it.",
+      "managerFilePatterns": ["/(^|/)Makefile$/", "/\\.mk$/"],
+      "matchStrings": [
+        "#\\s*renovate:\\s*datasource=(?<datasource>[a-z-]+)\\s+depName=(?<depName>\\S+)[ \\t]*\\r?\\n[A-Z][A-Z0-9_]*_VERSION[ \\t]*\\??=[ \\t]*(?<currentValue>\\S+)"
+      ]
+    }
+  ],
+  "packageRules": [
+    {
+      "description": "Follow only stable Gno releases (vX.Y.Z). Release candidates and the chain/* and temp tags in the same repository are ignored. Merging stays manual.",
+      "matchManagers": ["custom.regex"],
+      "matchDatasources": ["github-tags"],
+      "matchDepNames": ["gnolang/gno"],
+      "allowedVersions": "/^v\\d+\\.\\d+\\.\\d+$/",
+      "automerge": false,
+      "prBodyNotes": [
+        "Merge this only after Gno.land mainnet runs this release. A release is published before the mainnet upgrade height."
+      ]
+    }
+  ]
+}
